@@ -22,7 +22,7 @@ ROWS = [["J1", "R1", "R2", "R3", "C1", "R4", "D1", "J2"],
         ["R5", "U1", "R6", "R7", "R8", "C2", "C5", "C3"],
         ["J3", "C4", "TP4", "TP1", "TP2", "TP3", "H1", "H2", "H3", "H4"]]
 ROW_Y = [70, 140, 205]
-BLOCKS = [(20, 40, 345, 55, "RF PATH: FS740 10 MHz -> 3 dB PI PAD -> DC BLOCK -> 50 OHM TO VBIAS -> SYNTHHD REF"),
+BLOCKS = [(20, 40, 345, 55, "RF PATH: 10 MHz SINE -> 3 dB PI PAD -> DC BLOCK -> 50 OHM TO VBIAS -> SYNTHHD REF"),
           (20, 112, 345, 55, "BIAS: TLV431B SHUNT REF 1.24 V x (1 + 3.3k / 10k) = 1.65 V -> 1k / 44 uF (3.6 Hz) -> VBIAS, RF-GROUNDED BY C3"),
           (20, 180, 345, 52, "+6 V INPUT (SAME SUPPLY AS THE SYNTHHD PRO, SPLIT OFF-BOARD), TEST POINTS, MOUNTING")]
 
@@ -98,14 +98,16 @@ def s_box(x, y, w, h, tag):
             f'\t\t(uuid "{uid("bx", tag)}")\n\t)')
 
 
-SMALL = ("R", "C", "D_Schottky")
+SMALL = ("R", "C")
 TINY = ("TestPoint", "MountingHole")
 
 
 def field_positions(sym, x, y):
     """Reference/value placement that keeps clear of the net labels on the stubs."""
     if sym in TINY:
-        return (x + 3.0, y - 1.0), (x + 3.0, y + 1.5), False
+        return (x, y - 8.0), (x, y - 5.5), False
+    if sym == "D_Schottky":
+        return (x + 9.0, y - 1.3), (x + 9.0, y + 2.2), False
     if sym in SMALL:
         return (x + 2.8, y - 1.3), (x + 2.8, y + 2.2), False
     ext = max(abs(xform(px, py, 0)[1]) for px, py, _a, _l in symbols.PIN_TABLE[sym].values())
@@ -170,7 +172,7 @@ def build():
         f'\t\t(date "{design.DATE}")',
         f'\t\t(rev "{design.REV}")',
         '\t\t(company "")',
-        '\t\t(comment 1 "FS740 10 MHz sine (0 V centred) -> 3 dB pad -> DC block -> 50 ohm to 1.65 V regulated bias.")',
+        '\t\t(comment 1 "10 MHz sine, 3 dB attenuation, and a regulated 1.65 V output bias.")',
         '\t\t(comment 2 "R4 is the 50 ohm termination; no external terminator at the SynthHD.")',
         '\t)',
         lib_symbols_block(),

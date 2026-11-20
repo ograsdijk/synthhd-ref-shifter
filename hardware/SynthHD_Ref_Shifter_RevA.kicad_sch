@@ -5,11 +5,11 @@
 	(uuid "66f7e8ff-7c71-f33c-68f4-d22aba8a8b99")
 	(paper "A3")
 	(title_block
-		(title "FS740 10 MHz to SynthHD PRO Reference Level Shifter")
+		(title "10 MHz Reference Level Shifter for SynthHD PRO")
 		(date "2026-10-27")
 		(rev "A")
 		(company "")
-		(comment 1 "FS740 10 MHz sine (0 V centred) -> 3 dB pad -> DC block -> 50 ohm to 1.65 V regulated bias.")
+		(comment 1 "10 MHz sine, 3 dB attenuation, and a regulated 1.65 V output bias.")
 		(comment 2 "R4 is the 50 ohm termination; no external terminator at the SynthHD.")
 	)
 	(lib_symbols
@@ -768,7 +768,7 @@
 		)
 		(uuid "821507b1-382e-a741-725a-cd0153ceab6f")
 	)
-	(text "RF PATH: FS740 10 MHz -> 3 dB PI PAD -> DC BLOCK -> 50 OHM TO VBIAS -> SYNTHHD REF"
+	(text "RF PATH: 10 MHz SINE -> 3 dB PI PAD -> DC BLOCK -> 50 OHM TO VBIAS -> SYNTHHD REF"
 		(exclude_from_sim no)
 		(at 21.5 38.8 0)
 		(effects
@@ -825,7 +825,7 @@
 		)
 		(uuid "93f08111-f216-4616-b18c-10547eb8d604")
 	)
-	(text "FS740 10 MHz to SynthHD PRO Reference Level Shifter   Rev A"
+	(text "10 MHz Reference Level Shifter for SynthHD PRO   Rev A"
 		(exclude_from_sim no)
 		(at 20.32 25.4 0)
 		(effects
@@ -836,7 +836,7 @@
 		)
 		(uuid "bbbb6fd6-85e6-7e05-44f3-602793391495")
 	)
-	(text "FS740 rear 10 MHz: +13 dBm +/-1.5 dB sine into 50 ohm, 0 V centred."
+	(text "J1 source: 10 MHz sine at 0 V DC offset, nominal +13 dBm into 50 ohm."
 		(exclude_from_sim no)
 		(at 20.32 245.11 0)
 		(effects
@@ -847,7 +847,7 @@
 		)
 		(uuid "a0c7f7d3-0682-f594-5014-88591aa4a308")
 	)
-	(text "3 dB pad -> +10 dBm (2.0 Vpp) centred on VBIAS = 1.65 V (TLV431B): 0.65 V to 2.65 V."
+	(text "Nominal REF OUT: 2.0 Vpp centred on 1.65 V (0.65 V to 2.65 V)."
 		(exclude_from_sim no)
 		(at 20.32 250.19 0)
 		(effects
@@ -858,7 +858,7 @@
 		)
 		(uuid "c87d72e7-624a-1f4d-6737-5de5e84ad393")
 	)
-	(text "VBIAS is regulated: independent of the 5.0-6.5 V supply. Worst case 0.32 V to 3.01 V."
+	(text "Modeled steady-state REF OUT extremes: 0.31 V to 3.00 V (see design notes)."
 		(exclude_from_sim no)
 		(at 20.32 255.27 0)
 		(effects
@@ -1808,7 +1808,7 @@
 		(fields_autoplaced no)
 		(uuid "a8ca1b8b-f5ec-02c2-3244-9b3313dd2bc8")
 		(property "Reference" "D1"
-			(at 299.98 68.55 0)
+			(at 306.18 68.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1818,7 +1818,7 @@
 			)
 		)
 		(property "Value" "RB751S40"
-			(at 299.98 72.05 0)
+			(at 306.18 72.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3643,7 +3643,7 @@
 		(fields_autoplaced no)
 		(uuid "90940799-e744-f132-135f-3be2643e5ded")
 		(property "Reference" "TP4"
-			(at 116.03 203.47 0)
+			(at 113.03 196.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3653,7 +3653,7 @@
 			)
 		)
 		(property "Value" "+6V"
-			(at 116.03 205.97 0)
+			(at 113.03 198.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3771,7 +3771,7 @@
 		(fields_autoplaced no)
 		(uuid "a84d76fb-361c-1982-adb6-8b433ef4164f")
 		(property "Reference" "TP1"
-			(at 150.32 203.47 0)
+			(at 147.32 196.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3781,7 +3781,7 @@
 			)
 		)
 		(property "Value" "VBIAS"
-			(at 150.32 205.97 0)
+			(at 147.32 198.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3899,7 +3899,7 @@
 		(fields_autoplaced no)
 		(uuid "0ecd31b8-6df5-98e3-8a00-dcc9c5567389")
 		(property "Reference" "TP2"
-			(at 184.61 203.47 0)
+			(at 181.61 196.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3909,7 +3909,7 @@
 			)
 		)
 		(property "Value" "REF_OUT"
-			(at 184.61 205.97 0)
+			(at 181.61 198.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4027,7 +4027,7 @@
 		(fields_autoplaced no)
 		(uuid "1b831e53-155a-b137-fb53-fc529fa67ad8")
 		(property "Reference" "TP3"
-			(at 217.63 203.47 0)
+			(at 214.63 196.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4037,7 +4037,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 217.63 205.97 0)
+			(at 214.63 198.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4155,7 +4155,7 @@
 		(fields_autoplaced no)
 		(uuid "b85edb01-f1c7-6eb1-2c5e-edf0d9e0b91e")
 		(property "Reference" "H1"
-			(at 251.92 203.47 0)
+			(at 248.92 196.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4165,7 +4165,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 251.92 205.97 0)
+			(at 248.92 198.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4283,7 +4283,7 @@
 		(fields_autoplaced no)
 		(uuid "c172ca45-b118-af19-7345-440fd25eb454")
 		(property "Reference" "H2"
-			(at 286.21 203.47 0)
+			(at 283.21 196.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4293,7 +4293,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 286.21 205.97 0)
+			(at 283.21 198.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4411,7 +4411,7 @@
 		(fields_autoplaced no)
 		(uuid "1e090519-a3d8-78db-bb9c-fdf8f5010ebe")
 		(property "Reference" "H3"
-			(at 320.5 203.47 0)
+			(at 317.5 196.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4421,7 +4421,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 320.5 205.97 0)
+			(at 317.5 198.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4539,7 +4539,7 @@
 		(fields_autoplaced no)
 		(uuid "6d7b4432-d476-bee3-3695-6b3b55a5e12e")
 		(property "Reference" "H4"
-			(at 353.52 203.47 0)
+			(at 350.52 196.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4549,7 +4549,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 353.52 205.97 0)
+			(at 350.52 198.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -9,7 +9,7 @@ splitting that supply between this board and the SynthHD is done off-board.
 The original assembly catalogue snapshot is documented in BOM.md.
 """
 PROJECT = "SynthHD_Ref_Shifter_RevA"
-TITLE = "FS740 10 MHz to SynthHD PRO Reference Level Shifter"
+TITLE = "10 MHz Reference Level Shifter for SynthHD PRO"
 REV = "A"
 DATE = "2026-10-27"
 STOCK_DATE = DATE
@@ -144,9 +144,9 @@ for i, (x, y) in enumerate([(3.5, 3.5), (BOARD_W - 3.5, 3.5), (3.5, BOARD_H - 3.
 
 NO_CONNECTS = []
 NOTES = [
-    "FS740 rear 10 MHz: +13 dBm +/-1.5 dB sine into 50 ohm, 0 V centred.",
-    "3 dB pad -> +10 dBm (2.0 Vpp) centred on VBIAS = 1.65 V (TLV431B): 0.65 V to 2.65 V.",
-    "VBIAS is regulated: independent of the 5.0-6.5 V supply. Worst case 0.32 V to 3.01 V.",
+    "J1 source: 10 MHz sine at 0 V DC offset, nominal +13 dBm into 50 ohm.",
+    "Nominal REF OUT: 2.0 Vpp centred on 1.65 V (0.65 V to 2.65 V).",
+    "Modeled steady-state REF OUT extremes: 0.31 V to 3.00 V (see design notes).",
     "R4 IS the 50 ohm termination. Do NOT add an external 50 ohm terminator at the SynthHD.",
     "Set the SynthHD to EXTERNAL reference; its REF port drives out in internal mode.",
 ]

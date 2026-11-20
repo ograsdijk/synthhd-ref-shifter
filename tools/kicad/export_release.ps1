@@ -43,6 +43,7 @@ Move-Item -LiteralPath $zipTemp -Destination $zipFinal -Force
 Remove-Item -LiteralPath (Join-Path $fab 'release_manifest.new.json') -Force
 Run-Checked $python @((Join-Path $PSScriptRoot 'verify_fab_package.py'),$pcb,$gerbers,$zipFinal,(Join-Path $fab 'release_manifest.json'))
 Run-Checked $cli @('sch','export','pdf','-o',(Join-Path $docs 'schematic.pdf'),$sch)
+Run-Checked $cli @('sch','export','svg','-o',(Join-Path $docs 'schematic_svg'),$sch)
 Run-Checked $cli @('pcb','export','pdf','--layers','F.Cu,F.Silkscreen,Edge.Cuts','-o',(Join-Path $docs 'pcb.pdf'),$pcb)
 Run-Checked $cli @('pcb','export','step','--force','--subst-models','-o',(Join-Path $fab ($Name+'.step')),$pcb)
 if(!$SkipRender){
