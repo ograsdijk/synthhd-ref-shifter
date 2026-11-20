@@ -1,12 +1,12 @@
 """Single source of truth for the SynthHD Ref Shifter Rev A.
 
-FS740 rear 10 MHz (+13 dBm sine, 0 V centred, 50 ohm) -> 3 dB pi pad -> DC block
+10 MHz reference (+13 dBm sine, 0 V centred, 50 ohm) -> 3 dB pi pad -> DC block
 -> 49.9 ohm termination returned to a 1.65 V bias node -> SynthHD PRO REF input.
 The bias is a TLV431B shunt reference set to 1.65 V, followed by a 1 k / 44 uF
 low-pass, fed from the same +6 V supply that powers the SynthHD PRO v1.4 (J3);
 splitting that supply between this board and the SynthHD is done off-board.
 
-Every LCSC number was returned by tools/jlcpcb/jlc_search.py on STOCK_DATE.
+The original assembly catalogue snapshot is documented in BOM.md.
 """
 PROJECT = "SynthHD_Ref_Shifter_RevA"
 TITLE = "FS740 10 MHz to SynthHD PRO Reference Level Shifter"

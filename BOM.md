@@ -5,8 +5,8 @@ on 2026-10-25 (bias parts on 2026-10-27). The
 stock column is JLCPCB **assembly** stock on that date, not LCSC retail stock.
 Check it again before ordering.
 
-All 18 component placements are included in the JLCPCB assembly files. The hand-fit list has no entries.
-Basic parts avoid the per-part Extended loading fee; 6 of 14 lines are Extended.
+The JLCPCB assembly files cover 18 placements across 14 BOM lines. At the
+time of the catalogue query, five lines were classified as Extended.
 
 | Qty | Refs | Value | Package | MPN | LCSC | Class | Stock 2026-10-25 |
 |----:|------|-------|---------|-----|------|-------|------:|
@@ -30,9 +30,8 @@ Not in the assembly BOM: test pads TP1-TP4 (bare copper) and M3 holes H1-H4.
 ## CPL orientation (JLCPCB placement)
 
 The CPL rotations and positions are corrected to JLCPCB's own package models.
-I read the EasyEDA footprint drawings on the LCSC product pages on 2026-10-26
-and compared them with the KiCad footprints; the offsets live in `design.JLC`,
-and `scripts/check_cpl.py` fails the build if any of these change:
+The offsets in `design.JLC` are based on the EasyEDA package drawings and the
+KiCad footprints. `scripts/check_cpl.py` checks these positions and rotations:
 
 | Ref | CPL | Why |
 |-----|-----|-----|
@@ -43,12 +42,10 @@ and `scripts/check_cpl.py` fails the build if any of these change:
 | U1 | (21.5, -23.0), 90 deg | EasyEDA's SOT-23-3 has pins 1/2 on +X with pin 1 at +Y; KiCad has them on -X with pin 1 at -Y, so +180 deg. Pins 1 (REF) and 2 (cathode) face up toward R6, pin 3 (anode) down |
 | R*, C* | KiCad angles | Non-polarised; 180 deg differences are harmless |
 
-Still look at JLCPCB's placement preview before confirming, and compare it with this table.
+Compare JLCPCB's placement preview with this table before confirming assembly.
 
-Nothing needs to be ordered from Mouser: every board part is JLC-assembled, J3
-takes bare wire, and the cables and adapters are already on hand.
-Not on this board: the 6 V adapter and the off-board supply split.
+You will also need the coax cables and any adapters for your source and SynthHD,
+plus the 6 V supply and off-board power split. J3 accepts bare wire.
 
-Through-hole assembly: JLCPCB lists C496551 and C395868 with assembly stock, but
-whether a given through-hole line is accepted is only confirmed when the BOM is
-uploaded.
+Check current availability for the SMA jacks (C496551) and terminal block
+(C395868) and confirm through-hole assembly acceptance when uploading the BOM.

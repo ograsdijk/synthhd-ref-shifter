@@ -6,7 +6,7 @@ This adapter takes a **10 MHz sine wave centered at 0 V** from a **50 Ω source*
 
 [Schematic PDF](docs/schematic.pdf) · [PCB drawing](docs/pcb.pdf) · [Design notes](DESIGN_NOTES.md) · [Bring-up checklist](TEST_PLAN.md)
 
-**Rev A status.** The design has passed KiCad ERC and DRC, schematic parity, and fabrication and assembly-file checks. Fabrication and bench bring-up are pending. Voltages and currents below are calculated expectations.
+**Rev A status.** The design has passed KiCad ERC and DRC under the project rules, schematic parity, and fabrication and assembly-file checks. Fabrication and bench bring-up are pending. Voltages and currents below are calculated expectations.
 
 ## Hookup
 
@@ -20,8 +20,8 @@ flowchart LR
 
 1. Set the source to a **10 MHz sine**, **0 V DC offset**, and **+13 dBm referenced to 50 Ω**. Connect it to **J1 (RF IN)**, marked **FS740 IN** on Rev A. The SRS FS740 rear 10 MHz output is one example.
 2. Split the SynthHD's 6 V supply off-board and connect it to **J3**. Pin 1 (square pad) is **+6 V** and pin 2 is **GND**. Check polarity before powering up. The board draws about 0.64 mA at 6 V.
-3. Follow the [bring-up checklist](TEST_PLAN.md) to verify the bias and waveform before connecting the SynthHD. Use a high-impedance probe at TP2.
-4. Set the SynthHD PRO v1.4 to **external reference, 10 MHz** and save the setting. Connect **J2 (REF OUT)** directly to its REF SMA and confirm lock. The SynthHD drives that SMA as an output in internal-reference mode.
+3. Follow the [bring-up checklist](TEST_PLAN.md) to verify the bias and waveform with J2 disconnected. Use a high-impedance probe at TP2.
+4. Power both units and let the board bias settle. Set the SynthHD PRO v1.4 to **external reference, 10 MHz** and save the setting before connecting **J2 (REF OUT)** to its REF SMA. Confirm lock. The SynthHD drives that SMA as an output in internal-reference mode.
 
 **Remove any external 50 Ω terminator at REF.** R4 provides the board's RF termination to the 1.65 V bias. An external 50 Ω load to ground pulls the DC bias down and lets the waveform swing below ground.
 
@@ -29,7 +29,7 @@ flowchart LR
 
 C1 blocks DC, and R4 terminates the RF signal to the filtered bias. A TLV431B shunt reference sets the bias, and R8 with C2/C5 sets a nominal 3.6 Hz filter corner. D1 clamps negative excursions while the bias charges at startup.
 
-The circuit model checks source levels from **+11.5 to +14.5 dBm into 50 Ω**. At other levels or source impedances, check the actual waveform at TP2 before connecting the SynthHD. The output amplitude follows the input amplitude, and the model checks the voltage swing. Confirm reference lock during bring-up.
+The steady-state model covers **+11.5 to +14.5 dBm into 50 Ω** for the voltage swing. Start bring-up at the nominal level and confirm reference lock on the actual unit. A different source impedance changes the loaded signal level.
 
 | Check | Nominal value |
 | --- | --- |

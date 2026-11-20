@@ -4,11 +4,12 @@ Run with KiCad's bundled Python. ERC/DRC prove the board matches the schematic;
 this proves the schematic is the circuit we meant: exact pad membership of every
 signal net, the clamp diode's and reference's pinning, SMA mating clearance,
 connector overhang, fresh plane fill, the TLV431 operating point, and the REF_OUT
-swing over reference, resistor and FS740 tolerance.
+swing over reference, resistor and source-level tolerances.
 """
 import math
 import os
 import sys
+from itertools import product
 
 import pcbnew
 
@@ -29,17 +30,17 @@ EXPECTED = {
     "/+6V": {"J3.1", "C4.1", "R5.1", "TP4.1"},
 }
 # SynthHD PRO v1.4 datasheet: supply 5.5 / 6 / 6.5 V (5.0 V checked as a margin case).
-# FS740: +13 dBm +/-1.5 dB.
 SUPPLY = (5.0, 5.5, 6.0, 6.5)
-FS740_DBM = (11.5, 13.0, 14.5)
-WINDOW = (0.2, 3.1)   # stay clear of 0 V and of the 3.3 V input ceiling
+# Nominal 50 ohm source level and modeled endpoints.
+SOURCE_DBM = (11.5, 13.0, 14.5)
+WINDOW = (0.2, 3.1)
 # TLV431BI (TI SLVS139Z, 5.7): VREF 1.221-1.265 V over -40 to 85 C, Iref 0.5 uA max,
 # minimum cathode current 100 uA, cathode voltage 6 V max.
 VREF_TLV431 = (1.221, 1.24, 1.265)
 IREF_MAX = 0.5e-6
 IK_MIN = 100e-6
 R_TOL = 0.01
-# ADF5356 REFINA input current, +/-100 uA max, flows through R8 (R4 carries no DC).
+# Apply the full ADF5356 REFINA current limit at the REF connector.
 I_REFIN = 100e-6
 
 
@@ -52,6 +53,14 @@ def val(ref):
 
 def par(a, b):
     return a * b / (a + b)
+
+
+def rf_response(dbm, r1, r2, r3, r4):
+    """Return input impedance and output peak voltage for a 50 ohm source."""
+    load = par(r3, r4)
+    zin = par(r1, r2 + load)
+    source_peak = 2 * math.sqrt(2 * 10 ** (dbm / 10) / 1000 * 50)
+    return zin, source_peak * zin / (50 + zin) * load / (r2 + load)
 
 
 def main():
@@ -120,37 +129,38 @@ def main():
 
     # Voltage window at REF_OUT over supply and source tolerance.
     rs, rp1, rp2, rt = val("R2"), val("R1"), val("R3"), val("R4")
-    zin = par(rp1, rs + par(rp2, rt))
+    zin, vpk = rf_response(SOURCE_DBM[1], rp1, rs, rp2, rt)
     print(f"pad input impedance {zin:.1f} ohm")
     if abs(zin - 50) > 2.5:
         failures.append(f"pad input impedance {zin:.1f} ohm")
     # Bias: TLV431 setpoint with reference and 1 % resistor tolerance, plus the
-    # ADF5356 input current through R8.
+    # ADF5356 input current through R8 and R4.
     r5, r6, r7, r8 = val("R5"), val("R6"), val("R7"), val("R8")
+    limits = (1 - R_TOL, 1 + R_TOL)
     vbs = []
-    for vr in VREF_TLV431:
-        for k6 in (1 - R_TOL, 1 + R_TOL):
-            for k7 in (1 - R_TOL, 1 + R_TOL):
-                vbs.append(vr * (1 + r6 * k6 / (r7 * k7)) + IREF_MAX * r6 * k6)
+    for vr, k6, k7, iref in product(VREF_TLV431, limits, limits, (0, IREF_MAX)):
+        vbs.append(vr * (1 + r6 * k6 / (r7 * k7)) + iref * r6 * k6)
     vb_nom = VREF_TLV431[1] * (1 + r6 / r7)
-    vb_lo, vb_hi = min(vbs) - I_REFIN * r8, max(vbs) + I_REFIN * r8
-    print(f"VBIAS nominal {vb_nom:.3f} V; worst case {vb_lo:.3f} to {vb_hi:.3f} V "
-          f"(includes +/-{I_REFIN * r8 * 1e3:.0f} mV from REFIN current in R8)")
+    bias_drop = I_REFIN * r8 * limits[-1]
+    print(f"VBIAS nominal {vb_nom:.3f} V; worst case "
+          f"{min(vbs) - bias_drop:.3f} to {max(vbs) + bias_drop:.3f} V")
     for vs in SUPPLY:
-        for k5 in (1 - R_TOL, 1 + R_TOL):
-            ik = (vs - max(vbs)) / (r5 * k5) - max(vbs) / ((r6 + r7) * (1 - R_TOL))
+        for k5 in limits:
+            ik = ((vs - max(vbs)) / (r5 * k5)
+                  - max(vbs) / ((r6 + r7) * limits[0]) - I_REFIN - IREF_MAX)
             if ik < IK_MIN * 1.5:
                 failures.append(f"TLV431 cathode current {ik * 1e6:.0f} uA at {vs} V")
         if vs in (SUPPLY[0], SUPPLY[-1]):
             print(f"TLV431 cathode current at {vs} V: {((vs - vb_nom) / r5 - vb_nom / (r6 + r7)) * 1e3:.2f} mA")
-    lo, hi = 99.0, -99.0
-    for dbm in FS740_DBM:
-        vrms = math.sqrt(10 ** (dbm / 10) / 1000 * 50)
-        v1 = 2 * vrms * zin / (50 + zin)
-        vpk = v1 * par(rp2, rt) / (rs + par(rp2, rt)) * math.sqrt(2)
-        lo, hi = min(lo, vb_lo - vpk), max(hi, vb_hi + vpk)
-        if dbm == 13.0:
-            print(f"nominal: VBIAS {vb_nom:.3f} V, {2 * vpk:.2f} Vpp, {vb_nom - vpk:.2f} to {vb_nom + vpk:.2f} V")
+    print(f"nominal: VBIAS {vb_nom:.3f} V, {2 * vpk:.2f} Vpp, "
+          f"{vb_nom - vpk:.2f} to {vb_nom + vpk:.2f} V")
+    # The highest source level sets the extreme steady-state voltages.
+    peak_with_dc_drop = max(
+        rf_response(SOURCE_DBM[-1], rp1 * k1, rs * k2, rp2 * k3, rt * k4)[1]
+        + bias_drop + I_REFIN * rt * k4
+        for k1, k2, k3, k4 in product(limits, repeat=4)
+    )
+    lo, hi = min(vbs) - peak_with_dc_drop, max(vbs) + peak_with_dc_drop
     print(f"worst case REF_OUT: {lo:.2f} to {hi:.2f} V (window {WINDOW[0]} to {WINDOW[1]} V)")
     if lo < WINDOW[0] or hi > WINDOW[1]:
         failures.append(f"REF_OUT swing {lo:.2f}..{hi:.2f} V leaves {WINDOW}")

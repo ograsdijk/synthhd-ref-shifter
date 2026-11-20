@@ -12,8 +12,8 @@ source-level tolerance and phase-noise calculations below.
 | SynthHD PRO v1.4 supply | 5.5 / 6 / 6.5 V min/typ/max, 800 mA typ (370 mA per channel), 2.75 x 0.65 mm barrel | [Windfreak SynthHD PRO downloads][windfreak], v1.4 datasheet, section 1.1 |
 | SynthHD PRO v1.4 external reference | 10-110 MHz, +10 dBm typ | same |
 | SynthHD PRO v2 (for reference) | 5 V supply, +10 dBm ref, keep below 3.3 Vpp | [Windfreak SynthHD PRO downloads][windfreak], v2 datasheet |
-| REF input lower limit 0 V | From the user's experience. Not stated in either Windfreak datasheet | - |
-| REF input impedance | High impedance; the user's existing practice is an external 50 ohm termination | user |
+| REF input minimum in steady state | 0 V design target | Project requirement |
+| REF input load | High impedance assumed. Check the DC shift with the SynthHD connected during bring-up. | [Bring-up checklist](TEST_PLAN.md) |
 | SynthHD PRO v1.4 PLL | ADF5356 (60 kHz loop filter), REFINA single-ended 0.4 V p-p to AVDD p-p, self-biased at AVDD/2, input current +/-100 uA, abs. max -0.3 V to AVDD + 0.3 V | [Windfreak phase-noise comparison][phase-noise] and [ADF5356 datasheet][adf5356] |
 | TLV431B reference | 1.240 V, TLV431BI 1.221-1.265 V over temperature, 100 uA min cathode current, 6 V max cathode voltage, ~200-270 nV/rtHz equivalent input noise | [TI TLV431 datasheet][tlv431] (SLVS139Z) |
 | FS740 phase noise | < -130 dBc/Hz at 10 Hz offset (OCXO and rubidium timebases) | [SRS FS740 manual][fs740] |
@@ -28,42 +28,43 @@ own 10 or 27 MHz out of this port. Set it to external (`x0`) and save the settin
    fits inside 0-3.3 V. With R4 as its load, the pad presents 50.5 ohm to the
    source. Basic-class 300 ohm parts are used instead of the E96 294 ohm;
    the loss is still 3.00 dB.
-2. **C1 100 nF DC block.** Its 32 kHz corner into 50 ohm is far below 10 MHz.
+2. **C1 100 nF DC block.** It sees about 50 ohm looking back into the pad and
+   49.9 ohm toward VBIAS, giving a nominal high-pass corner of about 16 kHz.
 3. **R4 49.9 ohm termination to VBIAS.** VBIAS is an RF ground (C2 and C5,
    22 uF each, in parallel with C3 100 nF), so the source sees 50 ohm while
    the REF pin sits at VBIAS DC.
-   No DC flows in R4 because C1 blocks it and the SynthHD input is high impedance.
+   With J2 open, C1 blocks the DC path to the source and R4 carries negligible
+   DC current. With the SynthHD connected, any DC input current flows through
+   R4 and R8.
 4. **Regulated bias: U1 TLV431B shunt reference.** R5 6.8 k feeds it from
    +6 V; R6 3.3 k / R7 10 k set VREF = 1.24 V x (1 + 3.3/10) = 1.65 V, the
    ADF5356's own AVDD/2 input bias point. Cathode current is 0.37 mA at 5.0 V
-   and 0.59 mA at 6.5 V, above the 100 uA minimum. VREF does not depend on the
-   supply: the shunt's dynamic impedance (0.25 ohm typ, x 1.33 with the
-   setpoint divider) against R5 attenuates supply ripple by about 86 dB.
-   The TLV431 cathode is limited to 6 V, but it only ever sees 1.65 V.
-5. **R8 1 k + C2/C5 2 x 22 uF filter, C3 100 nF.** VBIAS draws no DC (C1 blocks
-   it and the SynthHD input is high impedance), so R8 costs no accuracy. The
-   1 k x 44 uF pole is at 3.6 Hz and removes the reference's own noise (about
+   and 0.59 mA at 6.5 V with J2 open, above the 100 uA minimum. The shunt's
+   typical dynamic impedance (0.25 ohm, scaled by 1.33 for the setpoint divider)
+   and R5 provide about 86 dB of calculated low-frequency supply-ripple attenuation.
+5. **R8 1 k + C2/C5 2 x 22 uF filter, C3 100 nF.** R8 and the nominal 44 µF
+   set a 3.6 Hz pole that attenuates the reference's noise (about
    0.2-0.3 uV/rtHz, SLVS139Z Figure 5-12, x 1.33). C3 keeps VBIAS an RF ground
    for the termination. R8 also keeps the large capacitance off the TLV431
    cathode: Figure 5-18 shows that 10 nF to 0.5 uF directly on the cathode can
    oscillate, while the device is stable with no load capacitor.
-6. **D1 RB751S40 (2 pF) cathode to REF_OUT, anode to GND.** In operation it is
-   reverse biased (REF_OUT never goes below about 0.3 V). During the first
-   ~150 ms after power-up, before VBIAS settles (44 ms time constant), it
-   clamps the swing at about -0.3 V rather than -1 V. Its 2 pF is 8 k ohm at
-   10 MHz, negligible next to 50 ohm.
+6. **D1 RB751S40 (2 pF) cathode to REF_OUT, anode to GND.** D1 is reverse
+   biased in steady-state operation at the modeled levels. It limits negative
+   excursions during startup. The clamp voltage depends on diode current and
+   temperature. Capture startup at TP2 with the SynthHD disconnected.
+   Its 2 pF corresponds to about 8 k ohm of reactance at 10 MHz.
 7. **J3 +6 V input, C4 1 uF.** Feeds the reference. At 6 V, nominal board
    current is (6 V − 1.65 V) / 6.8 kΩ, or about 0.64 mA. Take
-   it from the same adapter as the SynthHD PRO, split off-board. Anything from
-   5.0 V to 6.5 V works.
+   it from the same 6 V adapter as the SynthHD PRO, split off-board. The board
+   model checks 5.0–6.5 V including margin. The SynthHD PRO v1.4 specifies
+   5.5–6.5 V for the shared supply.
 
 ### Why regulate the bias
 
-A DC shift dV on a sine of peak A moves its zero crossings by dV / A radians.
-Here A = 1.0 V, so 1 mV of bias movement is 1 mrad of reference phase, and the
-SynthHD's PLL multiplies it by N (60 dB at 10 GHz) inside its loop bandwidth.
-The previous 27 k / 10 k divider passed 27 % of any supply change below 20 Hz
-straight into the bias. With the TLV431 the bias no longer follows the supply.
+Near the sine's midpoint, a DC shift dV moves the crossing of a fixed
+threshold by about dV / A radians, where A is the peak amplitude. With
+A = 1.0 V, 1 mV of bias movement corresponds to about 1 mrad of reference
+phase. In-band phase excursions multiply by the PLL frequency ratio.
 
 Estimated bias noise at the REF pin (typical TLV431 data, not measured):
 
@@ -73,23 +74,26 @@ Estimated bias noise at the REF pin (typical TLV431 data, not measured):
 | 100 Hz | ~270 nV/rtHz | ~10 nV/rtHz | about -163 dBc/Hz | - |
 | 1 kHz | ~270 nV/rtHz | ~1 nV/rtHz | negligible | - |
 
-So the bias adds well below the FS740's own 10 Hz phase noise and is
-negligible further out. R8's thermal noise (4 nV/rtHz) is also negligible.
+The modeled 10 Hz bias contribution is about 11 dB below the published
+FS740 limit for the OCXO and rubidium options. Bench measurements are
+needed to establish the contribution relative to a given clock source.
 
 ### Voltage window at REF_OUT (computed by `scripts/check_design.py`)
 
-VBIAS nominal 1.649 V. Worst case 1.52 V to 1.79 V covers the TLV431BI full
-temperature range (1.221-1.265 V), 1 % resistors, and +/-100 uA of ADF5356 REFIN
-input current flowing through R8 (+/-0.1 V). It is the same at any supply from
-5.0 V to 6.5 V.
+Nominal VBIAS is 1.649 V. The modeled VBIAS ranges from 1.515 V to 1.794 V,
+using the TLV431BI full-temperature reference range, 1 % resistors, and an
+assumed ±100 µA of DC load at REF OUT. The REF OUT swing also includes the
+drop across R4 and the RF attenuator tolerances. The DC load assumption is
+based on the ADF5356 input current and should be checked on the actual SynthHD.
 
 | Case | REF_OUT |
 |---|---|
 | Nominal (+13 dBm) | 2.00 Vpp, 0.65 V to 2.65 V |
-| Modeled extremes (+14.5 dBm, all tolerances) | 0.33 V to 2.98 V |
+| Modeled extremes (+14.5 dBm, included tolerances) | 0.31 V to 3.00 V |
 
-The 0.2 V to 3.1 V window the check enforces stays clear of 0 V and of the
-ADF5356's 3.3 V p-p input limit (absolute maximum AVDD + 0.3 V).
+The checker enforces a 0.2–3.1 V steady-state window as a design margin.
+The ADF5356 datasheet gives a separate single-ended input amplitude limit
+of AVDD peak-to-peak and absolute pin ratings of −0.3 V to AVDD + 0.3 V.
 
 ## 3. Layout
 
@@ -128,8 +132,7 @@ ADF5356's 3.3 V p-p input limit (absolute maximum AVDD + 0.3 V).
   polarity: there is no reverse protection. Reversed, U1 conducts as a diode
   through R5 and the bias goes to about -0.7 V, and the SynthHD would also be
   reverse-powered from the shared supply.
-- A shielded enclosure is not required at these levels. If used, the SMA
-  barrels need panel cut-outs.
+- For an enclosure, allow panel cut-outs and clearance for both SMA barrels.
 
 [fs740]: https://www.thinksrs.com/downloads/PDFs/Manuals/FS740m.pdf
 [windfreak]: https://windfreaktech.com/product/microwave-signal-generator-synthhd-pro/
