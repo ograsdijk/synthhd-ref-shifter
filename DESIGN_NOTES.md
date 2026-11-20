@@ -9,7 +9,6 @@ source-level tolerance and phase-noise calculations below.
 | Quantity | Value | Source |
 |---|---|---|
 | FS740 rear 10 MHz output | +13 dBm +/-1.5 dB into 50 ohm (2.83 Vpp nominal), DC coupled, 50 ohm source, +/-5 VDC reverse protection | [SRS FS740 manual][fs740], "10 MHz Output" |
-| FS740 PULSE output (alternative) | 1 mHz-25 MHz, +5 V CMOS, 50 ohm source, <50 ps rms jitter | same, "Pulse Output" |
 | SynthHD PRO v1.4 supply | 5.5 / 6 / 6.5 V min/typ/max, 800 mA typ (370 mA per channel), 2.75 x 0.65 mm barrel | [Windfreak SynthHD PRO downloads][windfreak], v1.4 datasheet, section 1.1 |
 | SynthHD PRO v1.4 external reference | 10-110 MHz, +10 dBm typ | same |
 | SynthHD PRO v2 (for reference) | 5 V supply, +10 dBm ref, keep below 3.3 Vpp | [Windfreak SynthHD PRO downloads][windfreak], v2 datasheet |
@@ -131,13 +130,6 @@ ADF5356's 3.3 V p-p input limit (absolute maximum AVDD + 0.3 V).
   reverse-powered from the shared supply.
 - A shielded enclosure is not required at these levels. If used, the SMA
   barrels need panel cut-outs.
-
-## 5. No-circuit alternative
-
-The FS740 PULSE output set to 10 MHz, 50 % duty gives a 0 to 2.5 V square wave
-into 50 ohm, which already meets the 0 V minimum. Its <50 ps rms jitter is
-specified but its close-in phase noise is not. Comparing SynthHD output phase
-noise with both sources would show whether this board is needed at all.
 
 [fs740]: https://www.thinksrs.com/downloads/PDFs/Manuals/FS740m.pdf
 [windfreak]: https://windfreaktech.com/product/microwave-signal-generator-synthhd-pro/

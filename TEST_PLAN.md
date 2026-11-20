@@ -13,25 +13,22 @@
    moved 270 mV).
 3. **Signal without the SynthHD.** Connect a 50 ohm, 10 MHz sine source to J1.
    Set 0 V DC offset and +13 dBm into 50 ohm (2.83 Vpp across the load).
-   Probe TP2
-   with a 10x high-impedance probe (not a 50 ohm scope input, which would load
-   the bias). Expect a clean sine, about 2.0 Vpp, about 0.65 V min and 2.65 V max.
+   Use a 10x high-impedance probe at TP2 to avoid loading the bias.
+   Expect a clean sine, about 2.0 Vpp, about 0.65 V min and 2.65 V max.
    Record min, max, Vpp and the supply voltage.
-4. **Power-up transient.** With the reference source connected, capture TP2 while switching
-   the 6 V on. The minimum should not go below about -0.35 V (D1 clamp) and the
-   waveform should settle within about 200 ms (44 ms time constant).
+4. **Power-up transient.** With the reference source connected, capture TP2
+   while switching the 6 V on. Expect a minimum of about -0.35 V or higher
+   (D1 clamp) and settling within about 200 ms (44 ms time constant).
 5. **Connect the SynthHD PRO.** Remove any external 50 ohm terminator from its
    REF input. Power it from the same 6 V adapter as J3. Set the reference to
    external, 10 MHz (`x0`, then the reference frequency command) and save.
-   Confirm lock and compare the output frequency against the reference source with a
-   counter. With the SynthHD connected, TP1 should stay within about 0.1 V of
+   Confirm lock and compare the output frequency against the reference source
+   with a counter. With the SynthHD connected, TP1 should stay within about 0.1 V of
    its unloaded value; a larger shift means its REF input draws more DC than
    expected.
-6. **Phase noise comparison with an FS740 (optional).** Measure the SynthHD output phase noise with this
-   board, and again with the FS740 PULSE output (10 MHz, 50 % duty) through a
-   50 ohm feedthrough terminator. If they are the same, either source is fine.
-   To confirm the bias is not a contributor, inject a little ripple on the 6 V
-   supply and check that no spurs appear at that offset.
+6. **Phase noise (optional).** Measure the SynthHD output phase noise with the
+   board in the reference path. To check sensitivity to supply ripple, inject
+   a small ripple on the 6 V rail and check for spurs at that offset.
 
 Record the source model and output level, supply voltage, TP1/TP2 readings and
 SynthHD settings.
