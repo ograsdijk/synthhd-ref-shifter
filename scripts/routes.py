@@ -42,5 +42,8 @@ SILK = [
     (30.5, 18.7, 0.8, "VBIAS"),
     (32.5, 17.3, 0.8, "REF"),
     (35.5, 24.6, 0.8, "GND"),
-    (28.5, 28.5, 0.8, "Designed by Olivier Grasdijk"),
+]
+
+BACK_SILK = [
+    (22.0, 28.5, 0.8, "O. Grasdijk"),
 ]

@@ -210,15 +210,18 @@ def build(out_path):
             ol.Append(MM(x), MM(y))
         board.Add(z)
 
-    for x, y, size, txt in routes.SILK:
-        t = pcbnew.PCB_TEXT(board)
-        t.SetText(txt)
-        t.SetPosition(vec(x, y))
-        t.SetLayer(pcbnew.F_SilkS)
-        t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
-        t.SetTextThickness(MM(max(0.12, size * 0.15)))
-        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
-        board.Add(t)
+    for mirrored, labels in ((False, routes.SILK), (True, routes.BACK_SILK)):
+        layer = pcbnew.B_SilkS if mirrored else pcbnew.F_SilkS
+        for x, y, size, txt in labels:
+            t = pcbnew.PCB_TEXT(board)
+            t.SetText(txt)
+            t.SetPosition(vec(x, y))
+            t.SetLayer(layer)
+            t.SetMirrored(mirrored)
+            t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+            t.SetTextThickness(MM(max(0.12, size * 0.15)))
+            t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+            board.Add(t)
 
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.BuildListOfNets()

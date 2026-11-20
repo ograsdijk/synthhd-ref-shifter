@@ -6004,15 +6004,16 @@
 			)
 		)
 	)
-	(gr_text "Designed by Olivier Grasdijk"
-		(at 28.5 28.5 0)
-		(layer "F.SilkS")
+	(gr_text "O. Grasdijk"
+		(at 22 28.5 0)
+		(layer "B.SilkS")
 		(uuid "16a808f2-b801-4684-8ebc-4d613639fdce")
 		(effects
 			(font
 				(size 0.8 0.8)
 				(thickness 0.12)
 			)
+			(justify mirror)
 		)
 	)
 	(gr_text "GND"
