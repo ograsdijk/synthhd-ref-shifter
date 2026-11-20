@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "pcb": "hardware/SynthHD_Ref_Shifter_RevA.kicad_pcb",
+  "pcb_sha256": "2e694d472ddef278f5b15ad122ba92c6ae704ac5c635683c8cdae6116757f46e",
+  "copper_layers": [
+    "F.Cu",
+    "B.Cu"
+  ],
+  "gerber_job": "SynthHD_Ref_Shifter_RevA-job.gbrjob",
+  "pth_drill": "SynthHD_Ref_Shifter_RevA-PTH.drl",
+  "npth_drill": "SynthHD_Ref_Shifter_RevA-NPTH.drl",
+  "zip": "SynthHD_Ref_Shifter_RevA_gerbers.zip",
+  "zip_sha256": "1c4e7da2b3707d2960b5718746d2083513d09d67d47f667b79b724fd79483c0a",
+  "files": {
+    "SynthHD_Ref_Shifter_RevA-B_Cu.gbl": "3a666f02be58b22c51a51bcc54b8b07d6e9bd1747969f6310c4903f66a75f4da",
+    "SynthHD_Ref_Shifter_RevA-B_Mask.gbs": "5225c4eb334854b889180e8fa2b00338d9869bfe8937e9755257716f0b12d006",
+    "SynthHD_Ref_Shifter_RevA-B_Paste.gbp": "1211c06a27467c238145cc5916c0e7599e0f415c8c4bdee376abfd715156f196",
+    "SynthHD_Ref_Shifter_RevA-B_Silkscreen.gbo": "5f9556c0ddd5d2b8ab75b325f74f518bd8aba8ab30a71ed8976b0120d8be3111",
+    "SynthHD_Ref_Shifter_RevA-Edge_Cuts.gm1": "09fc4f33d9881b54dfc4385689727987be82e9e1ed18f92bbf9a485d75818f7d",
+    "SynthHD_Ref_Shifter_RevA-F_Cu.gtl": "5ae2c447719f386425c51763f74c89d8c84af640bc09edf367fb8a5675f280c9",
+    "SynthHD_Ref_Shifter_RevA-F_Mask.gts": "d2199d1c38978fa48d73c26316a2b9b6565ac3e3083f5b1e58e1da4e74ecfd83",
+    "SynthHD_Ref_Shifter_RevA-F_Paste.gtp": "dac2489c90a1004fd86a16c781402a400e88102c684c0538241a1dc66b435ec7",
+    "SynthHD_Ref_Shifter_RevA-F_Silkscreen.gto": "af2e59abc5b062274fa7eea390c2c6254639dbb75bb4b206d90ed5de72c1965b",
+    "SynthHD_Ref_Shifter_RevA-job.gbrjob": "258adbde792620c9bfa3b3782a66d1c950bf08fb78ed8ccacb310fef1f62ccb6",
+    "SynthHD_Ref_Shifter_RevA-NPTH.drl": "d3adb791c75ef83e6282a38bd5cc9b3164425235d762b1986a1599320b5c76e1",
+    "SynthHD_Ref_Shifter_RevA-PTH.drl": "f9d0e0a57ae8fcfe01cfe9c1b145c7387026512116ca9af24dfbd930d49b0f3a"
+  }
+}
