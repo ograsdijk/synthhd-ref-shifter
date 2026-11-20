@@ -1,5 +1,8 @@
 # Rev A bring-up checklist
 
+A Rev A board was bench-tested successfully with a SynthHD. Use this
+checklist when bringing up another board or changing the reference source.
+
 Record the source model and loaded output level, the supply voltage, the
 TP1 and TP2 readings, and the SynthHD settings. Use TP3 as the probe ground.
 

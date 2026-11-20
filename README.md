@@ -6,7 +6,7 @@ This adapter takes a **10 MHz sine wave centered at 0 V** from a **50 Ω source*
 
 [Schematic PDF](docs/schematic.pdf) · [PCB drawing](docs/pcb.pdf) · [Design notes](DESIGN_NOTES.md) · [Bring-up checklist](TEST_PLAN.md)
 
-**Rev A status.** The design has passed KiCad ERC and DRC under the project rules, schematic parity, and fabrication and assembly-file checks. Fabrication and bench bring-up are pending. Voltages and currents below are calculated expectations.
+**Rev A status.** A Rev A board was bench-tested and worked with a SynthHD. The design also passed KiCad ERC and DRC under the project rules, schematic parity, and fabrication and assembly-file checks. The voltages and current listed below are calculated expectations.
 
 ## Hookup
 
