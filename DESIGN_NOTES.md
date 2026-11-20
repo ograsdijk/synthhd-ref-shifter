@@ -2,6 +2,10 @@
 
 ## 1. Interface facts
 
+The input design point is a 10 MHz sine centered at 0 V from a 50 ohm
+source, at +13 dBm into 50 ohm. The FS740 is the example used for the
+source-level tolerance and phase-noise calculations below.
+
 | Quantity | Value | Source |
 |---|---|---|
 | FS740 rear 10 MHz output | +13 dBm +/-1.5 dB into 50 ohm (2.83 Vpp nominal), DC coupled, 50 ohm source, +/-5 VDC reverse protection | [SRS FS740 manual][fs740], "10 MHz Output" |
@@ -21,9 +25,9 @@ own 10 or 27 MHz out of this port. Set it to external (`x0`) and save the settin
 ## 2. Circuit
 
 1. **3 dB pi pad (R1 300, R2 18, R3 300).** Brings +13 dBm down to +10 dBm
-   (Windfreak's typical level), so the worst-case FS740 level (+14.5 dBm) still
+   (Windfreak's typical level), so the modeled high input level (+14.5 dBm) still
    fits inside 0-3.3 V. With R4 as its load, the pad presents 50.5 ohm to the
-   FS740. Basic-class 300 ohm parts are used rather than the E96 294 ohm;
+   source. Basic-class 300 ohm parts are used instead of the E96 294 ohm;
    the loss is still 3.00 dB.
 2. **C1 100 nF DC block.** Its 32 kHz corner into 50 ohm is far below 10 MHz.
 3. **R4 49.9 ohm termination to VBIAS.** VBIAS is an RF ground (C2 and C5,
@@ -83,7 +87,7 @@ input current flowing through R8 (+/-0.1 V). It is the same at any supply from
 | Case | REF_OUT |
 |---|---|
 | Nominal (+13 dBm) | 2.00 Vpp, 0.65 V to 2.65 V |
-| Worst case (+14.5 dBm, all tolerances) | 0.33 V to 2.98 V |
+| Modeled extremes (+14.5 dBm, all tolerances) | 0.33 V to 2.98 V |
 
 The 0.2 V to 3.1 V window the check enforces stays clear of 0 V and of the
 ADF5356's 3.3 V p-p input limit (absolute maximum AVDD + 0.3 V).

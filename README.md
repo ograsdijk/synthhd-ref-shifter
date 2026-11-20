@@ -1,6 +1,6 @@
 # SynthHD Reference Shifter · Rev A
 
-This 10 MHz reference-clock adapter connects the rear reference output of a Stanford Research Systems FS740 to the REF input of a Windfreak SynthHD PRO v1.4. It attenuates the sine wave by 3 dB and shifts its center to 1.65 V. The expected output is about 2.0 Vpp, swinging from 0.65 V to 2.65 V at the nominal FS740 level.
+This adapter takes a **10 MHz sine wave centered at 0 V** from a **50 Ω source** and drives the REF input of a Windfreak SynthHD PRO v1.4. It attenuates the sine wave by 3 dB and shifts its center to 1.65 V. A nominal input of **+13 dBm into 50 Ω** (2.83 Vpp across the load) gives an expected output of about **2.0 Vpp**, swinging from 0.65 V to 2.65 V.
 
 ![KiCad 3D render of the Rev A reference shifter PCB](docs/img/pcb_3d.png)
 
@@ -12,13 +12,13 @@ This 10 MHz reference-clock adapter connects the rear reference output of a Stan
 
 ```mermaid
 flowchart LR
-    FS["SRS FS740"] -->|"Rear 10 MHz out → J1"| PCB["Ref Shifter Rev A"]
+    SOURCE["10 MHz sine source"] -->|"0 V offset, 50 Ω → J1"| PCB["Ref Shifter Rev A"]
     PCB -->|"J2 → REF SMA"| SYNTH["SynthHD PRO v1.4"]
     PSU["6 V DC adapter"] -->|"Off-board split → J3"| PCB
     PSU -->|"Off-board split → power jack"| SYNTH
 ```
 
-1. Connect the FS740 rear **10 MHz** output to **J1 (RF IN)**.
+1. Set the source to a **10 MHz sine**, **0 V DC offset**, and **+13 dBm referenced to 50 Ω**. Connect it to **J1 (RF IN)**, marked **FS740 IN** on Rev A. The SRS FS740 rear 10 MHz output is one example.
 2. Split the SynthHD's 6 V supply off-board and connect it to **J3**. Pin 1 (square pad) is **+6 V** and pin 2 is **GND**. Check polarity before powering up. The board draws about 0.64 mA at 6 V.
 3. Follow the [bring-up checklist](TEST_PLAN.md) to verify the bias and waveform before connecting the SynthHD. Use a high-impedance probe at TP2.
 4. Set the SynthHD PRO v1.4 to **external reference, 10 MHz** and save the setting. Connect **J2 (REF OUT)** directly to its REF SMA and confirm lock. The SynthHD drives that SMA as an output in internal-reference mode.
@@ -27,12 +27,14 @@ flowchart LR
 
 ## Circuit and expected readings
 
-The FS740 supplies a nominal +13 dBm sine into 50 Ω. The board's π attenuator reduces the signal to the equivalent of +10 dBm into 50 Ω. C1 blocks DC, and R4 terminates the RF signal to the filtered bias. A TLV431B shunt reference sets the bias, and R8 with C2/C5 sets a nominal 3.6 Hz filter corner. D1 clamps negative excursions while the bias charges at startup.
+C1 blocks DC, and R4 terminates the RF signal to the filtered bias. A TLV431B shunt reference sets the bias, and R8 with C2/C5 sets a nominal 3.6 Hz filter corner. D1 clamps negative excursions while the bias charges at startup.
+
+The circuit model checks source levels from **+11.5 to +14.5 dBm into 50 Ω**. At other levels or source impedances, check the actual waveform at TP2 before connecting the SynthHD. The output amplitude follows the input amplitude, and the model checks the voltage swing. Confirm reference lock during bring-up.
 
 | Check | Nominal value |
 | --- | --- |
 | TP1 (VBIAS) | 1.65 V DC |
-| TP2 (REF_OUT) with the FS740 connected | 10 MHz, 2.0 Vpp, 0.65 V minimum and 2.65 V maximum |
+| TP2 (REF_OUT) with a +13 dBm input | 10 MHz, 2.0 Vpp, 0.65 V minimum and 2.65 V maximum |
 | J3 supply current at 6 V | 0.64 mA |
 
 The [design notes](DESIGN_NOTES.md) give the circuit rationale, tolerance estimates, PCB layout, and source references.
