@@ -87,7 +87,7 @@ def add(*a, **k):
 # A rotation of 270 puts pad 1 of a 0603 / SOD-523 directly above pad 2, so every
 # shunt part has pad 1 on the signal line and pad 2 dropping to its return.
 add("J1", "Conn_Coax", "BWSMA-KWE-Z001", SMA, "SMA", {"1": "RF_IN", "2": "GND"},
-    (4.5, SIG_Y, 90, "F"), "FS740 10 MHz IN. Right-angle THT SMA jack; barrel overhangs the left edge")
+    (4.5, SIG_Y, 90, "F"), "10 MHz sine input. Right-angle THT SMA jack; barrel overhangs the left edge")
 add("R1", "R", "300", R, "R300", {"1": "RF_IN", "2": "GND"}, (10.5, SIG_Y + 0.825, 270, "F"),
     "3 dB pi pad, input shunt")
 add("R2", "R", "18", R, "R18", {"1": "RF_IN", "2": "PAD_OUT"}, (13.5, SIG_Y, 0, "F"),

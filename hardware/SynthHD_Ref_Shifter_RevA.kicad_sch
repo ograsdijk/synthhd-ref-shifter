@@ -943,7 +943,7 @@
 				)
 			)
 		)
-		(property "Description" "FS740 10 MHz IN. Right-angle THT SMA jack; barrel overhangs the left edge"
+		(property "Description" "10 MHz sine input. Right-angle THT SMA jack; barrel overhangs the left edge"
 			(at 44.45 88.85 0)
 			(show_name no)
 			(do_not_autoplace no)

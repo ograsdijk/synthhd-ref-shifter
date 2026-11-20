@@ -31,11 +31,10 @@ STITCH = [(x + 0.5, y + 0.5) for x in range(2, 44, 4) for y in range(2, 34, 4)]
 SILK_LINES = []
 SILK = [
     (22.0, 3.6, 1.1, "SynthHD Ref Shifter  Rev A"),
-    (22.0, 5.6, 0.8, "FS740 10 MHz -> 0.65 to 2.65 V sine"),
+    (22.0, 5.6, 0.8, "50R IN: +13 dBm NOM / +14.5 dBm MAX"),
     (22.0, 8.6, 0.8, "R4 = 50R TERMINATION"),
     (22.0, 10.0, 0.8, "NO EXTERNAL 50R AT SYNTHHD"),
-    (5.3, 19.6, 1.0, "FS740 IN"),
-    (5.0, 21.0, 0.8, "10 MHz"),
+    (5.3, 19.6, 1.0, "10 MHz IN"),
     (38.2, 19.6, 1.0, "SYNTHHD REF"),
     (38.2, 21.0, 0.8, "SET EXT REF"),
     (12.54, 22.75, 0.8, "+  6V IN  -"),
